@@ -222,6 +222,17 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wra
 .line .mini button{width:30px;height:30px;border:0;background:none;cursor:pointer}
 .line .rm{background:none;border:0;color:var(--muted);font-size:.8rem;text-decoration:underline;cursor:pointer;padding:0}
 .empty{color:var(--muted);text-align:center;padding:40px 10px;display:grid;gap:14px;justify-items:center}
+.group-code{display:grid;gap:8px;background:var(--bg2);border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:16px;padding:14px 16px}
+.code-row{display:flex;gap:8px}
+.code-row input{flex:1;min-width:0;background:var(--surface);font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.code-row input::placeholder{letter-spacing:.04em;text-transform:none;font-family:var(--body)}
+.code-row .btn{padding:11px 18px;white-space:nowrap}
+.code-note{font-size:.86rem;min-height:1.3em;color:var(--muted)}
+.code-on{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.92rem}
+.code-chip{font:600 .95rem var(--mono);letter-spacing:.1em;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:6px 10px}
+.link-btn{justify-self:start;background:none;border:0;padding:0;font:600 .88rem var(--body);color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.totals.small{font-size:.92rem;color:var(--muted)}
+.totals.small b{font-family:var(--body);font-size:.95rem;font-weight:600;color:var(--green)}
 .totals{display:flex;justify-content:space-between;font-size:1rem}
 .totals b{font-family:var(--display);font-size:1.5rem}
 .fine{font-size:.8rem;color:var(--muted);text-align:center}
@@ -245,7 +256,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wra
 </style>
 </head>
 <body>
-<div class="announce"><b>First batch</b> · No monthly fee, cellular included · Save up to 25% with a 6-Pack</div>
+<div class="announce"><b>Group price</b> · 4-Pack for $129 each, down from $149 · No monthly fee, cellular included</div>
 <nav>
   <div class="wrap">
     <a class="brand" href="#top">Firefly <span>✦</span></a>
@@ -292,7 +303,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wra
         <button class="more-btn" id="descToggle" type="button" aria-expanded="false" aria-controls="descMore">Show more</button>
       </div>
       <div style="display:grid;gap:6px">
-        <div class="price-row"><span class="price" id="price">$169</span><span class="price-was" id="priceWas" hidden></span><span class="pill">No monthly fee</span></div>
+        <div class="price-row"><span class="price" id="price">$149</span><span class="price-was" id="priceWas" hidden></span><span class="pill">No monthly fee</span></div>
         <p class="price-note" id="priceNote">Cellular data is included for life.</p>
       </div>
       <div>
@@ -303,13 +314,29 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wra
         <div class="opt-label">Pack <span>Firefly finds friends who wear one too</span></div>
         <div class="packs" role="radiogroup" aria-label="Pack" id="packs"></div>
       </div>
+      <div class="group-code" id="groupBox">
+        <div class="opt-label">Group code <span>10% off everything</span></div>
+        <div id="codeOff">
+          <form class="code-row" id="codeForm" novalidate>
+            <input id="codeInput" type="text" placeholder="Enter a group code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" aria-label="Group code">
+            <button class="btn btn-ghost" type="submit">Apply</button>
+          </form>
+          <button class="link-btn" id="codeCreate" type="button" style="margin-top:8px">No code yet? Create one for your group</button>
+        </div>
+        <div class="code-on" id="codeOn" hidden>
+          <span class="code-chip" id="codeChip"></span>
+          <button class="link-btn" id="codeCopy" type="button">Copy link to share</button>
+          <button class="link-btn" id="codeRemove" type="button" style="color:var(--muted)">Remove</button>
+        </div>
+        <p class="code-note" id="codeNote" role="status">Start a code, send it to your friends, and everyone who uses it gets 10% off their whole order.</p>
+      </div>
       <div class="qty-row">
         <div class="stepper" aria-label="Quantity">
           <button type="button" id="qMinus" aria-label="Fewer">−</button>
           <output id="qty" aria-live="polite">1</output>
           <button type="button" id="qPlus" aria-label="More">+</button>
         </div>
-        <button class="btn btn-primary btn-block" id="addBtn" type="button">Add to cart · <span id="addTotal">$169</span></button>
+        <button class="btn btn-primary btn-block" id="addBtn" type="button">Add to cart · <span id="addTotal">$149</span></button>
       </div>
       <button class="btn btn-ghost btn-block" id="buyNowBtn" type="button">Buy it now</button>
       <div class="perks">
@@ -429,7 +456,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wra
       <div class="sec-head" style="margin-bottom:20px">
         <span class="eyebrow">Better together</span>
         <h2>Get the whole group on it.</h2>
-        <p>Finding works between bracelets, so most groups buy together. The bigger the pack, the less each one costs.</p>
+        <p>Finding works between bracelets, so most groups buy together. The bigger the pack, the less each one costs. Buying separately? <a href="#groupBox">Start a group code</a> and everyone who uses it gets 10% off.</p>
       </div>
       <table class="compare" id="compareTable">
         <thead><tr><th>Pack</th><th>Each</th><th>Total</th></tr></thead>
@@ -527,7 +554,9 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;gap:20px;flex-wrap:wra
   <header><h3 id="cartTitle">Your cart</h3><button class="x" id="cartClose" type="button" aria-label="Close cart">×</button></header>
   <div class="lines" id="lines"></div>
   <footer>
-    <div class="totals"><span>Subtotal</span><b id="subtotal">$0</b></div>
+    <div class="totals small" id="codeLine" hidden><span id="codeLineLabel">Group code</span><b id="codeLineAmt"></b></div>
+    <div class="totals"><span id="totalLabel">Subtotal</span><b id="subtotal">$0</b></div>
+    <button class="link-btn" id="cartCode" type="button" style="justify-self:center">Have a group code? Get 10% off</button>
     <button class="btn btn-primary btn-block" id="checkoutBtn" type="button">Checkout</button>
     <p class="fine">Taxes and shipping calculated at checkout.</p>
   </footer>
@@ -561,8 +590,9 @@ const store = {
 };
 const params = new URLSearchParams(location.search);
 
-// Price test: each visitor sees one of three prices, kept on return visits. ?p=129|169|199 forces one (used in ad links).
-const PRICES = [129, 169, 199], LETTER = { 129: 'A', 169: 'B', 199: 'C' };
+// Group pricing (Dec 8): one price for everyone, $149 a bracelet, and the 4-Pack is $129 each.
+// The three-price test ($129 / $169 / $199, variants A-C) ended; old ?p= links and saved prices now fall back to $149 (variant D).
+const PRICES = [149], LETTER = { 149: 'D' };
 let price = Number(params.get('p'));
 if (!PRICES.includes(price)) price = store.get('ff3.price', null);
 if (!PRICES.includes(price)) price = PRICES[Math.floor(Math.random() * PRICES.length)];
@@ -586,11 +616,26 @@ const COLOURS = {
 const PACKS = {
   single: { name: 'Single', n: 1, off: 0, note: '1 bracelet' },
   two:  { name: '2-Pack', n: 2, off: .10, note: '2 bracelets · you + your person' },
-  four: { name: '4-Pack', n: 4, off: .20, note: '4 bracelets · the whole group' },
+  four: { name: '4-Pack', n: 4, each: 129, note: '4 bracelets · the whole group' },
   six:  { name: '6-Pack', n: 6, off: .25, note: '6 bracelets · the big friend group' }
 };
-const packPrice = p => Math.round(price * PACKS[p].n * (1 - PACKS[p].off));
+// A pack with a fixed per-bracelet price (`each`) uses it; the others take a percentage off the single price.
+for (const p of Object.values(PACKS)) if (p.each) p.off = 1 - p.each / price;
+const packPrice = p => PACKS[p].each ? PACKS[p].each * PACKS[p].n : Math.round(price * PACKS[p].n * (1 - PACKS[p].off));
 const money = n => '$' + n.toLocaleString('en-US');
+// ---------- group code: anyone can start one, and everyone who uses it gets 10% off the whole cart ----------
+// Codes look like FF-ABCDE: four random characters and a check character, so a typo is caught without a server.
+const CODE_OFF = .10, CODE_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const codeCheck = body => CODE_ABC[[...body].reduce((s, c, i) => s + (i + 1) * CODE_ABC.indexOf(c), 7) % CODE_ABC.length];
+function newCode() { let b = ''; for (let i = 0; i < 4; i++) b += CODE_ABC[Math.floor(Math.random() * CODE_ABC.length)]; return 'FF-' + b + codeCheck(b); }
+function cleanCode(raw) {
+  const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^FF/, '');
+  if (s.length !== 5 || [...s].some(c => !CODE_ABC.includes(c)) || codeCheck(s.slice(0, 4)) !== s[4]) return null;
+  return 'FF-' + s;
+}
+let groupCode = cleanCode(params.get('code')) || cleanCode(store.get('ff3.code', ''));
+store.set('ff3.code', groupCode || '');
+
 const EXTRA = ['renders/v2-buttons.jpg', 'renders/life-wrist.jpg', 'renders/v2-find.jpg', 'renders/v2-home.jpg'];
 
 let state = { colour: 'gold', pack: 'single', qty: 1, img: 0 };
@@ -609,7 +654,7 @@ if (POSTHOG.key) {
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister identify setPersonProperties reset get_distinct_id get_session_id opt_in_capturing opt_out_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init(POSTHOG.key, { api_host: POSTHOG.host, person_profiles: 'identified_only', session_recording: { maskAllInputs: true } });
   // Attached to every event, so any PostHog chart can be split by price, ad or channel.
-  posthog.register({ price, price_variant: variant, src, ad: content || 'none', is_test: !!isTest, visitor_id: vid });
+  posthog.register({ price, price_variant: variant, src, ad: content || 'none', is_test: !!isTest, visitor_id: vid, group_code: groupCode || 'none' });
 }
 function track(event, opts = {}) {
   if (!POSTHOG.key || !window.posthog) return;
@@ -622,10 +667,12 @@ function track(event, opts = {}) {
   try { posthog.capture(event, props); } catch (e) {}
 }
 function cartSummary() { return cart.map(l => `${l.qty}x ${l.pack} ${l.colour}`).join(' + ') || 'empty'; }
-function cartTotal() { return cart.reduce((s, l) => s + packPrice(l.pack) * l.qty, 0); }
+function cartSubtotal() { return cart.reduce((s, l) => s + packPrice(l.pack) * l.qty, 0); }
+function cartDiscount() { return groupCode ? Math.round(cartSubtotal() * CODE_OFF) : 0; }
+function cartTotal() { return cartSubtotal() - cartDiscount(); }
 function cartUnits() { return cart.reduce((s, l) => s + PACKS[l.pack].n * l.qty, 0); }
 function log(event, opts = {}) {
-  const detail = [`price=${price}`, `variant=${variant}`, `vid=${vid}`, `src=${src}`, content && `ad=${content}`,
+  const detail = [`price=${price}`, `variant=${variant}`, `vid=${vid}`, `src=${src}`, content && `ad=${content}`, groupCode && `code=${groupCode}`,
     opts.pack && `pack=${opts.pack}`, opts.colour && `colour=${opts.colour}`, opts.qty && `qty=${opts.qty}`,
     `cart=${cartSummary()}`, `cart_total=${cartTotal()}`, `bracelets=${cartUnits()}`].filter(Boolean).join('; ');
   const body = new URLSearchParams();
@@ -669,6 +716,7 @@ function renderBuy() {
   const full = price * p.n;
   $('priceWas').hidden = !p.off; $('priceWas').textContent = money(full);
   $('priceNote').textContent = p.n > 1 ? `${p.n} bracelets, ${money(Math.round(packPrice(state.pack) / p.n))} each. Cellular data included for life.` : 'Per bracelet. Cellular data is included for life.';
+  if (groupCode) $('priceNote').textContent += ' Your group code takes another 10% off in the cart.';
   $('colourName').textContent = COLOURS[state.colour].name;
   $('qty').textContent = state.qty;
   $('addTotal').textContent = money(total);
@@ -691,6 +739,35 @@ document.addEventListener('click', e => {
 $('qMinus').onclick = () => { state.qty = Math.max(1, state.qty - 1); renderBuy(); };
 $('qPlus').onclick = () => { state.qty = Math.min(10, state.qty + 1); renderBuy(); };
 
+// ---------- group code box ----------
+function renderCode(msg, bad) {
+  $('codeOff').hidden = !!groupCode; $('codeOn').hidden = !groupCode;
+  $('codeChip').textContent = groupCode || '';
+  const note = $('codeNote');
+  note.textContent = msg || (groupCode ? '10% off everything in your cart. Share the code so your friends get it too.' : 'Start a code, send it to your friends, and everyone who uses it gets 10% off their whole order.');
+  note.style.color = bad ? 'var(--red)' : (groupCode ? 'var(--green)' : '');
+}
+function setCode(code, how) {
+  groupCode = code; store.set('ff3.code', code || '');
+  if (POSTHOG.key && window.posthog) { try { posthog.register({ group_code: code || 'none' }); } catch (e) {} }
+  renderCode(); renderBuy(); renderCart();
+  if (how) log(how);
+}
+$('codeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = cleanCode($('codeInput').value);
+  if (!code) { renderCode("That code doesn't look right. Check it with whoever sent it.", true); return; }
+  $('codeInput').value = ''; setCode(code, 'group_code_apply');
+});
+$('codeCreate').onclick = () => setCode(newCode(), 'group_code_create');
+$('codeRemove').onclick = () => setCode(null, 'group_code_remove');
+$('codeCopy').onclick = async () => {
+  const link = location.origin + location.pathname + '?code=' + groupCode + '&utm_source=group_code';
+  try { await navigator.clipboard.writeText(link); toast('Link copied. Send it to your group.'); } catch (e) { toast('Your code is ' + groupCode); }
+  log('group_code_share');
+};
+$('cartCode').onclick = () => { closeCart(); $('groupBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => $('codeInput').focus({ preventScroll: true }), 350); };
+
 // ---------- cart ----------
 function saveCart() { store.set('ff3.cart', cart); }
 function renderCart() {
@@ -707,6 +784,10 @@ function renderCart() {
         <div class="mini"><button type="button" data-dec="${i}" aria-label="Fewer">−</button><span>${l.qty}</span><button type="button" data-inc="${i}" aria-label="More">+</button></div>
         <button class="rm" type="button" data-rm="${i}">Remove</button></div></div>`).join('');
   }
+  const off = cartDiscount();
+  $('codeLine').hidden = !off; $('codeLineLabel').textContent = `Group code ${groupCode || ''} · 10% off`; $('codeLineAmt').textContent = '−' + money(off);
+  $('totalLabel').textContent = off ? 'Total' : 'Subtotal';
+  $('cartCode').hidden = !!groupCode;
   $('subtotal').textContent = money(cartTotal());
   $('checkoutBtn').disabled = !cart.length;
 }
@@ -797,7 +878,7 @@ let toastTimer;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200); }
 const sticky = $('stickyBuy');
 new IntersectionObserver(([en]) => { sticky.classList.toggle('show', !en.isIntersecting); sticky.setAttribute('aria-hidden', String(en.isIntersecting)); }).observe($('addBtn'));
-renderAll(); renderCart();
+renderAll(); renderCart(); renderCode();
 </script>
 </body>
 </html>
